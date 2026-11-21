@@ -107,4 +107,8 @@ Com todos os eixos referenciados:
 
 ## 📄 Licença
 
-Este projeto toma como base o manipulador robótico THOR, licenciado sob a licença Creative Commons Atribuição–CompartilhaIgual 4.0 Internacional (CC BY-SA 4.0). Você tem liberdade para utilizar, adaptar e distribuir este material de acordo com os termos dessa licença, desde que dê o devido crédito ao projeto original e compartilhe eventuais trabalhos derivados sob a mesma licença.
+---
+
+## 📄 Licença
+
+Este projeto toma como base o manipulador robótico **THOR** ([https://github.com/AngelLM/Thor](https://github.com/AngelLM/Thor)), licenciado sob a licença **Creative Commons Atribuição–CompartilhaIgual 4.0 Internacional (CC BY-SA 4.0)**. Você tem liberdade para utilizar, modificar e distribuir este projeto nos termos dessa licença, mantendo a devida atribuição e compartilhando contribuições ou adaptações sob a mesma licença. Consulte o arquivo `LICENSE` ou a página oficial em [https://creativecommons.org/licenses/by-sa/4.0/](https://creativecommons.org/licenses/by-sa/4.0/) para os detalhes completos.
