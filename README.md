@@ -1,35 +1,35 @@
 # Adaptação e Controle de Manipulador Robótico (Baseado no Projeto THOR)
 
-Repositório complementar ao Trabalho de Conclusão de Curso (TCC) contendo o *firmware* adaptado, modelos mecânicos finais, lista de materiais e ambiente de simulação cinemática para um manipulador robótico de 6 graus de liberdade (6-DOF)[cite: 1].
+Repositório complementar ao Trabalho de Conclusão de Curso (TCC) contendo o *firmware* adaptado, modelos mecânicos finais, lista de materiais e ambiente de simulação cinemática para um manipulador robótico de 6 graus de liberdade (6-DOF).
 
-Este projeto toma como base o manipulador robótico **THOR** (desenvolvido por Angel L. M.), cujo repositório original está disponível em: [https://github.com/AngelLM/Thor/tree/main](https://github.com/AngelLM/Thor/tree/main). A partir dessa arquitetura de referência, foram realizadas adaptações mecânicas, eletrônicas e de *firmware* para atender aos requisitos e componentes disponíveis do protótipo[cite: 1].
+Este projeto toma como base o manipulador robótico **THOR** (desenvolvido por Angel L. M.), cujo repositório original está disponível em: [https://github.com/AngelLM/Thor](https://github.com/AngelLM/Thor). A partir dessa arquitetura de referência, foram realizadas adaptações mecânicas, eletrônicas e de *firmware* para atender aos requisitos e componentes disponíveis do protótipo.
 
 ---
 
 ## 📁 Estrutura do Repositório
 
-* **`01_simulacao_python/`**: *Scripts* em Python (`main_movimento.py` e `teste_colisoes_coppelia.py`) para cálculo da cinemática direta (Denavit-Hartenberg), verificação de limites/altura do TCP e comunicação com o simulador[cite: 1].
-* **`02_cena_coppelia/`**: Cena do ambiente virtual no CoppeliaSim EDU (`.ttt`) com a hierarquia de juntas (`junta1` a `junta6`), elos e detecção de colisão[cite: 1].
-* **`03_modelos_stl/`**: Arquivos `.stl` utilizados na fabricação da versão final do protótipo (incluindo as adaptações estruturais e o redutor planetário 5:1)[cite: 1].
+* **`01_simulacao_python/`**: *Scripts* em Python (`main_movimento.py` e `teste_colisoes_coppelia.py`) para cálculo da cinemática direta (Denavit-Hartenberg), verificação de limites/altura do TCP e comunicação com o simulador.
+* **`02_cena_coppelia/`**: Cena do ambiente virtual no CoppeliaSim EDU (`.ttt`) com a hierarquia de juntas (`junta1` a `junta6`), elos e detecção de colisão.
+* **`03_modelos_stl/`**: Arquivos `.stl` utilizados na fabricação da versão final do protótipo (incluindo as adaptações estruturais e o redutor planetário 5:1).
 * **`04_lista_materiais/`**: Lista completa de componentes mecânicos, motores, eletrônica e elementos de fixação utilizados na montagem.
-* **`05_firmware_marlin/`**: Código-fonte completo do **Marlin 2.1.2.8** modificado (incluindo alterações em `Configuration.h`, `Configuration_adv.h`, `pins_RAMPS.h` e `planner.cpp`)[cite: 1].
+* **`05_firmware_marlin/`**: Código-fonte completo do **Marlin 2.1.2.8** modificado (incluindo alterações em `Configuration.h`, `Configuration_adv.h`, `pins_RAMPS.h` e `planner.cpp`).
 
 ---
 
 ## ⚙️ Arquitetura de Hardware e Eixos
 
-Partindo da proposta do projeto THOR original ([https://github.com/AngelLM/Thor/tree/main](https://github.com/AngelLM/Thor/tree/main)), o acionamento deste protótipo utiliza um **Arduino Mega 2560** acoplado a uma placa **RAMPS 1.4**, expandida com **dois módulos extensores** para controlar os **7 motores de passo** (*drivers* A4988) alimentados por uma fonte ATX de 12 V[cite: 1]:
+Partindo da proposta do projeto THOR original ([https://github.com/AngelLM/Thor](https://github.com/AngelLM/Thor)), o acionamento deste protótipo utiliza um **Arduino Mega 2560** acoplado a uma placa **RAMPS 1.4**, expandida com **dois módulos extensores** para controlar os **7 motores de passo** (*drivers* A4988) alimentados por uma fonte ATX de 12 V:
 
 | Canal / Eixo no Marlin | G-code | Conexão Física | Articulação / Função |
 | :--- | :--- | :--- | :--- |
-| **`X`** | `X` | Slot `X` (RAMPS) | Articulação 1 (Base)[cite: 1] |
-| **`Y`** | `Y` | Slot `Y` (RAMPS) | Articulação 3[cite: 1] |
-| **`Z` e `Z2`** | `Z` | Slots `Z` e `E1` (RAMPS) | Articulação 2 (acionamento duplo sincronizado)[cite: 1] |
-| **`K`** | `C` | Slot `E0` (RAMPS) | Articulação 4 (remapeada no `pins_RAMPS.h`)[cite: 1] |
-| **`I`** | `A` | Módulo Extensor 1 | Motor 1 do mecanismo semidiferencial do punho[cite: 1] |
-| **`J`** | `B` | Módulo Extensor 2 | Motor 2 do mecanismo semidiferencial do punho[cite: 1] |
+| **`X`** | `X` | Slot `X` (RAMPS) | Articulação 1 (Base) |
+| **`Y`** | `Y` | Slot `Y` (RAMPS) | Articulação 3 |
+| **`Z` e `Z2`** | `Z` | Slots `Z` e `E1` (RAMPS) | Articulação 2 (acionamento duplo sincronizado) |
+| **`K`** | `C` | Slot `E0` (RAMPS) | Articulação 4 (remapeada no `pins_RAMPS.h`) |
+| **`I`** | `A` | Módulo Extensor 1 | Motor 1 do mecanismo semidiferencial do punho |
+| **`J`** | `B` | Módulo Extensor 2 | Motor 2 do mecanismo semidiferencial do punho |
 
-> **Nota sobre o punho (`A` e `B`, representando `I` e `J`):** As articulações 5 e 6 operam por meio de um mecanismo semidiferencial[cite: 1]. Movimentos de mesma magnitude e **mesmo sentido** em `A` e `B` acionam a **Articulação 6**; movimentos de mesma magnitude e **sentidos opostos** acionam a **Articulação 5**[cite: 1].
+> **Nota sobre o punho (`A` e `B`, representando `I` e `J`):** As articulações 5 e 6 operam por meio de um mecanismo semidiferencial. Movimentos de mesma magnitude e **mesmo sentido** em `A` e `B` acionam a **Articulação 6**; movimentos de mesma magnitude e **sentidos opostos** acionam a **Articulação 5**.
 
 ---
 
@@ -38,9 +38,9 @@ Partindo da proposta do projeto THOR original ([https://github.com/AngelLM/Thor/
 Para operar o robô físico via terminal serial (Pronterface, Arduino IDE Serial Monitor ou similar), siga rigorosamente a sequência abaixo:
 
 ### Passo 1: Energização e Refrigeração
-1. Verifique se o espaço de trabalho está livre e se nenhum cabo está preso nas polias ou engrenagens[cite: 1].
+1. Verifique se o espaço de trabalho está livre e se nenhum cabo está preso nas polias ou engrenagens.
 2. Conecte o **cabo USB** do Arduino Mega ao computador e abra o terminal serial.
-3. Ligue a **fonte ATX de 12 V**[cite: 1]. As ventoinhas ligadas diretamente à linha de 12 V para refrigeração da placa RAMPS e dos *drivers* entrarão em funcionamento imediatamente.
+3. Ligue a **fonte ATX de 12 V**. As ventoinhas ligadas diretamente à linha de 12 V para refrigeração da placa RAMPS e dos *drivers* entrarão em funcionamento imediatamente.
 4. Ligue em sequência as ventoinhas conectadas às saídas **`D9`** e **`D10`** da RAMPS enviando os comandos no terminal:
    ```gcode
    M106 P0 S255    ; Liga a ventoinha conectada em D9
@@ -48,7 +48,7 @@ Para operar o robô físico via terminal serial (Pronterface, Arduino IDE Serial
    ```
 
 ### Passo 2: Referenciamento (*Homing*) dos Eixos Ópticos (`X`, `C`, `Y`, `Z`)
-Os eixos `X`, `Y`, `Z` (junto com `Z2`) e `C` (`K`) utilizam **sensores ópticos** com discos perfurados: o ponto zero é detectado no instante em que a fenda permite a passagem da luz[cite: 1].
+Os eixos `X`, `Y`, `Z` (junto com `Z2`) e `C` (`K`) utilizam **sensores ópticos** com discos perfurados: o ponto zero é detectado no instante em que a fenda permite a passagem da luz.
 
 1. **Eixos `X` e `C` (`K`) — sem restrição:** Podem ser referenciados diretamente a partir de qualquer posição:
    ```gcode
@@ -62,7 +62,7 @@ Os eixos `X`, `Y`, `Z` (junto com `Z2`) e `C` (`K`) utilizam **sensores ópticos
    ```
 
 ### Passo 3: Referenciamento Manual do Punho (`A` e `B`, representando `I` e `J`)
-Como os motores do punho atuam em conjunto no mecanismo semidiferencial, o referenciamento é feito de forma incremental até o acionamento mecânico ("clique") da chave de fim de curso[cite: 1]:
+Como os motores do punho atuam em conjunto no mecanismo semidiferencial, o referenciamento é feito de forma incremental até o acionamento mecânico ("clique") da chave de fim de curso:
 
 1. Certifique-se de que o terminal está em **coordenadas relativas** (`G91`):
    ```gcode
@@ -81,12 +81,12 @@ Como os motores do punho atuam em conjunto no mecanismo semidiferencial, o refer
 ### Passo 4: Operação Normal
 Com todos os eixos referenciados:
 
-* **Eixos independentes (`X`, `Y`, `Z`, `C`):** Alterne para **coordenadas absolutas (`G90`)** para enviar os ângulos desejados[cite: 1]:
+* **Eixos independentes (`X`, `Y`, `Z`, `C`):** Alterne para **coordenadas absolutas (`G90`)** para enviar os ângulos desejados:
   ```gcode
   G90
   G0 X30 Y-20 Z15 C45 F1000
   ```
-* **Punho (`A` e `B`):** Sempre alterne de volta para **coordenadas relativas (`G91`)** antes de movimentar o punho, enviando incrementos iguais no mesmo sentido (Articulação 6) ou em sentidos opostos (Articulação 5)[cite: 1]:
+* **Punho (`A` e `B`):** Sempre alterne de volta para **coordenadas relativas (`G91`)** antes de movimentar o punho, enviando incrementos iguais no mesmo sentido (Articulação 6) ou em sentidos opostos (Articulação 5):
   ```gcode
   G91
   G0 A15 B15 F800    ; Movimenta a Articulação 6 em 15°
@@ -97,8 +97,8 @@ Com todos os eixos referenciados:
 
 ## ⚠️ Atenção: Cuidados e Possíveis Problemas
 
-* **Nunca mova `A` e `B` em modo absoluto (`G90`):** Sempre ative `G91` antes de enviar comandos para `A` e `B`[cite: 1]. Comandos absolutos ou assimétricos nesses eixos podem forçar o mecanismo semidiferencial do punho contra os batentes físicos e danificar as engrenagens[cite: 1].
+* **Nunca mova `A` e `B` em modo absoluto (`G90`):** Sempre ative `G91` antes de enviar comandos para `A` e `B`. Comandos absolutos ou assimétricos nesses eixos podem forçar o mecanismo semidiferencial do punho contra os batentes físicos e danificar as engrenagens.
 * **Não execute `G28 Y Z` direto do repouso:** Se o braço estiver totalmente abaixado (ângulo negativo), chamar `G28 Y Z` sem antes avançar no sentido positivo (`G91` $\rightarrow$ `G0 Y15 Z15`) pode fazer com que o disco óptico não cruze a fenda corretamente ou force o braço contra a estrutura.
 * **Queda dos elos ao desligar os 12 V:** Ao desligar a fonte ATX ou enviar `M84`, os motores perdem o torque de retenção e o braço cede pela gravidade. Sempre conduza o manipulador para uma posição apoiada/segura antes de cortar a energia.
-* **Refrigeração obrigatória dos drivers:** Nunca opere o robô por períodos prolongados sem ligar as ventoinhas da RAMPS e das saídas `D9`/`D10`, pois os *drivers* A4988 (especialmente `Z` e `Z2`) aquecem rapidamente sob carga[cite: 1].
-* **Validação prévia no CoppeliaSim:** Antes de executar combinações extremas de ângulos no robô físico, simule a trajetória nos *scripts* da pasta `01_simulacao_python/` para evitar colisões entre o efetuador, os elos e a bancada[cite: 1].
+* **Refrigeração obrigatória dos drivers:** Nunca opere o robô por períodos prolongados sem ligar as ventoinhas da RAMPS e das saídas `D9`/`D10`, pois os *drivers* A4988 (especialmente `Z` e `Z2`) aquecem rapidamente sob carga.
+* **Validação prévia no CoppeliaSim:** Antes de executar combinações extremas de ângulos no robô físico, simule a trajetória nos *scripts* da pasta `01_simulacao_python/` para evitar colisões entre o efetuador, os elos e a bancada.
