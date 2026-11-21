@@ -102,3 +102,9 @@ Com todos os eixos referenciados:
 * **Queda dos elos ao desligar os 12 V:** Ao desligar a fonte ATX ou enviar `M84`, os motores perdem o torque de retenção e o braço cede pela gravidade. Sempre conduza o manipulador para uma posição apoiada/segura antes de cortar a energia.
 * **Refrigeração obrigatória dos drivers:** Nunca opere o robô por períodos prolongados sem ligar as ventoinhas da RAMPS e das saídas `D9`/`D10`, pois os *drivers* A4988 (especialmente `Z` e `Z2`) aquecem rapidamente sob carga.
 * **Validação prévia no CoppeliaSim:** Antes de executar combinações extremas de ângulos no robô físico, simule a trajetória nos *scripts* da pasta `01_simulacao_python/` para evitar colisões entre o efetuador, os elos e a bancada.
+
+---
+
+## 📄 Licença
+
+Este projeto toma como base o manipulador robótico THOR, licenciado sob a licença Creative Commons Atribuição–CompartilhaIgual 4.0 Internacional (CC BY-SA 4.0). Você tem liberdade para utilizar, adaptar e distribuir este material de acordo com os termos dessa licença, desde que dê o devido crédito ao projeto original e compartilhe eventuais trabalhos derivados sob a mesma licença.
