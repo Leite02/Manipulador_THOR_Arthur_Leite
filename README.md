@@ -46,6 +46,7 @@ Para operar o robô físico via terminal serial (Pronterface, Arduino IDE Serial
    M106 P0 S255    ; Liga a ventoinha conectada em D9
    M106 P1 S255    ; Liga a ventoinha conectada em D10
    ```
+   *(Para desligá-las posteriormente, utilize `M107 P0` e `M107 P1`).*
 
 ### Passo 2: Referenciamento (*Homing*) dos Eixos Ópticos (`X`, `C`, `Y`, `Z`)
 Os eixos `X`, `Y`, `Z` (junto com `Z2`) e `C` (`K`) utilizam **sensores ópticos** com discos perfurados: o ponto zero é detectado no instante em que a fenda permite a passagem da luz.
@@ -92,6 +93,15 @@ Com todos os eixos referenciados:
   G0 A15 B15 F800    ; Movimenta a Articulação 6 em 15°
   G0 A-10 B10 F800   ; Movimenta a Articulação 5 em 10°
   ```
+* **Acionamento do servo:** Para posicionar o servo motor (índice `P0`), utilize o comando `M280` informando o ângulo em `S`:
+  ```gcode
+  M280 P0 S{angulo} ; Exemplo: M280 P0 S90
+  ```
+* **Desligamento das ventoinhas auxiliares:** Ao encerrar o uso das saídas `D9` e `D10`, desligue-as com:
+  ```gcode
+  M107 P0
+  M107 P1
+  ```
 
 ---
 
@@ -99,13 +109,10 @@ Com todos os eixos referenciados:
 
 * **Nunca mova `A` e `B` em modo absoluto (`G90`):** Sempre ative `G91` antes de enviar comandos para `A` e `B`. Comandos absolutos ou assimétricos nesses eixos podem forçar o mecanismo semidiferencial do punho contra os batentes físicos e danificar as engrenagens.
 * **Não execute `G28 Y Z` direto do repouso:** Se o braço estiver totalmente abaixado (ângulo negativo), chamar `G28 Y Z` sem antes avançar no sentido positivo (`G91` $\rightarrow$ `G0 Y15 Z15`) pode fazer com que o disco óptico não cruze a fenda corretamente ou force o braço contra a estrutura.
+* **Limites angulares do servo (`M280 P0 S{angulo}`):** Respeite os limites mecânicos e de curso do servo ao enviar o valor de `{angulo}` para evitar travamento ou sobrecarga no motor/efetuador.
 * **Queda dos elos ao desligar os 12 V:** Ao desligar a fonte ATX ou enviar `M84`, os motores perdem o torque de retenção e o braço cede pela gravidade. Sempre conduza o manipulador para uma posição apoiada/segura antes de cortar a energia.
-* **Refrigeração obrigatória dos drivers:** Nunca opere o robô por períodos prolongados sem ligar as ventoinhas da RAMPS e das saídas `D9`/`D10`, pois os *drivers* A4988 (especialmente `Z` e `Z2`) aquecem rapidamente sob carga.
+* **Refrigeração obrigatória dos *drivers*:** Nunca opere o robô por períodos prolongados sem ligar as ventoinhas da RAMPS e das saídas `D9`/`D10` (`M106 P0 S255` e `M106 P1 S255`), pois os *drivers* A4988 (especialmente `Z` e `Z2`) aquecem rapidamente sob carga.
 * **Validação prévia no CoppeliaSim:** Antes de executar combinações extremas de ângulos no robô físico, simule a trajetória nos *scripts* da pasta `01_simulacao_python/` para evitar colisões entre o efetuador, os elos e a bancada.
-
----
-
-## 📄 Licença
 
 ---
 
