@@ -41,10 +41,10 @@ Para operar o robô físico via terminal serial (Pronterface, Arduino IDE Serial
 1. Verifique se o espaço de trabalho está livre e se nenhum cabo está preso nas polias ou engrenagens.
 2. Conecte o **cabo USB** do Arduino Mega ao computador e abra o terminal serial.
 3. Ligue a **fonte ATX de 12 V**. As ventoinhas ligadas diretamente à linha de 12 V para refrigeração da placa RAMPS e dos *drivers* entrarão em funcionamento imediatamente.
-4. Ligue em sequência as ventoinhas conectadas às saídas **`D9`** e **`D10`** da RAMPS enviando os comandos no terminal:
+4. Ligue em sequência as ventoinhas conectadas às saídas **`D8`** e **`D9`** da RAMPS enviando os comandos no terminal:
    ```gcode
-   M106 P0 S255    ; Liga a ventoinha conectada em D9
-   M106 P1 S255    ; Liga a ventoinha conectada em D10
+   M106 P0 S255    ; Liga a ventoinha conectada em D8
+   M106 P1 S255    ; Liga a ventoinha conectada em D9
    ```
    *(Para desligá-las posteriormente, utilize `M107 P0` e `M107 P1`).*
 
@@ -85,13 +85,13 @@ Com todos os eixos referenciados:
 * **Eixos independentes (`X`, `Y`, `Z`, `C`):** Alterne para **coordenadas absolutas (`G90`)** para enviar os ângulos desejados:
   ```gcode
   G90
-  G0 X30 Y-20 Z15 C45 F1000
+  G0 X30 Y-20 Z15 C45 F300
   ```
 * **Punho (`A` e `B`):** Sempre alterne de volta para **coordenadas relativas (`G91`)** antes de movimentar o punho, enviando incrementos iguais no mesmo sentido (Articulação 6) ou em sentidos opostos (Articulação 5):
   ```gcode
   G91
-  G0 A15 B15 F800    ; Movimenta a Articulação 6 em 15°
-  G0 A-10 B10 F800   ; Movimenta a Articulação 5 em 10°
+  G0 A15 B15 F500    ; Movimenta a Articulação 6 em 15°
+  G0 A-10 B10 F500   ; Movimenta a Articulação 5 em 10°
   ```
 * **Acionamento do servo:** Para posicionar o servo motor (índice `P0`), utilize o comando `M280` informando o ângulo em `S`:
   ```gcode
